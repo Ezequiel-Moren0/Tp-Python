@@ -1,0 +1,14 @@
+#2.25.Análisis financiero con **kwargs:
+#Consigna:Escribe una función que reciba diferentes tipos de ingresos y gastos como 
+#**kwargs y calcule el balance final. La función debe manejar ingresos como positivos y 
+#gastos como negativos.
+
+def analizar_finanzas(**kwargs):
+    balance = sum(kwargs.values())
+    return f"El balance final es: {balance} unidades"
+
+print(analizar_finanzas(sueldo=2000, renta=-800, transporte=-150, comida=-300, freelance=500))
+
+
+
+

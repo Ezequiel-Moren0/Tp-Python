@@ -1,0 +1,35 @@
+
+#2.39.Simulación de mercado bursátil con arrays y tuplas:
+#Consigna: Escribe una función que simule el comportamiento de acciones en un mercado bursátil. 
+#La función debe recibir un array con los precios diarios de una acción y una lista de tuplas donde 
+#cada tupla contiene un día y un precio de compra o venta. La función debe devolver el beneficio o 
+#pérdida total si las acciones se hubieran comprado y vendido en los días especificados.
+#precios_diarios = [100, 105, 102, 110, 108]
+#operaciones = [("compra", 0), ("venta", 3), ("compra", 2), ("venta", 4)]
+
+
+def calcular_beneficio(precios_diarios, operaciones):
+    total = 0
+    precio_compra = None
+
+    for accion, dia in operaciones:
+        if accion == "compra":
+            precio_compra = precios_diarios[dia]
+            print(f"Compra en día {dia}, ${precio_compra}")
+        elif accion == "venta" and precio_compra is not None:
+            precio_venta = precios_diarios[dia]
+            beneficio = precio_venta - precio_compra
+            total += beneficio
+            print(f"Venta en día {dia}, ${precio_venta}, {'Ganancia' if beneficio > 0 else 'Pérdida'}: {beneficio}")
+            precio_compra = None
+
+    return total
+
+
+
+
+precios_diarios = [100, 105, 102, 110, 108]
+operaciones = [("compra", 0), ("venta", 3), ("compra", 2), ("venta", 4)]
+
+resultado = calcular_beneficio(precios_diarios, operaciones)
+print("\nBeneficio total:", resultado)
